@@ -26,24 +26,38 @@ or `file://` with module support; `node serve.ts` is the easy way).
 | --- | --- |
 | WASD / arrows | Move |
 | E (hold) | Gather / chop / mine / pick |
-| Space | Swing the axe (attack wolves) |
-| F | Eat berries or meat |
+| Space | Swing the axe (attack wolves and shadow wisps) |
+| F | Eat cooked berries, berries or meat |
 | 1 | Build a campfire (2 wood + 1 stone) |
 | 2 | Build a wooden wall (4 wood) |
+| 3 | Build a supply crate (3 wood) |
+| C | Open / close the crafting panel (then 1 torch, 2 stone axe, 3 cooked berries) |
 | P / Esc | Pause |
 | M | Mute |
 
 ## Surviving
 
-- **Day:** chop trees for wood, mine rocks for stone, pick berries for food.
+- **Day / dusk / night:** each day has a long day, a short orange dusk and a
+  dangerous night. Dusk warns you to get back to the fire.
 - **Hunger:** it drains all the time and faster at night. At zero hunger
-  your health drains. Eat berries (+25) or cooked-by-fire meat (+40).
+  your health drains. Eat cooked berries (+45), berries (+25) or meat (+40).
+- **Sanity (Mind):** darkness drains it, firelight and daylight restore it.
+  Below 30, shadow wisps drift out of the dark and chew at your health —
+  one axe swing banishes them. At night away from any light the dark also
+  hurts you, so light is safety.
 - **Campfire:** heals you while you stand near it and keeps wolves out
   of its light.
-- **Walls:** block wolves (and you). Wolves have 40 HP; your axe does 25.
+- **Crafting (C):** torch (1 wood, 60s of light in your hand), stone axe
+  (1 wood + 1 stone, gathers twice as fast and hits harder), cooked
+  berries (1 berry, near a campfire).
+- **Walls:** block wolves (and you). Wolves have 40 HP; your axe does 25
+  (35 with a stone axe).
 - **Night:** wolves spawn at the edges and hunt you. Each night brings
-  more of them.
-- **Score:** days survived × 100, plus gathering, building and wolves slain.
+  more of them, and every 3rd night a whole pack hunts.
+- **Win:** survive 10 days and you win — dawn of day 11 is the victory
+  screen.
+- **Score:** days survived × 100, plus gathering, building, crafting and
+  wolves slain.
 
 ## Screenshots
 
