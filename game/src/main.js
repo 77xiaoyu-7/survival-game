@@ -8,7 +8,7 @@
 // window.__shotReady for a screenshot.
 import { BEST_KEY, STEP } from './config.js';
 import { createRandom } from './random.js';
-import { createWorld, EVENT_BUILD, EVENT_DAY, EVENT_EAT, EVENT_GATHER, EVENT_HIT, EVENT_NIGHT, EVENT_OVER, EVENT_SLAIN } from './world.js';
+import { createWorld, EVENT_BUILD, EVENT_CRAFT, EVENT_DAY, EVENT_EAT, EVENT_GATHER, EVENT_HIT, EVENT_NIGHT, EVENT_OVER, EVENT_SLAIN, EVENT_WIN } from './world.js';
 import { ACTION_CONFIRM, ACTION_PAUSE, createInput } from './input.js';
 import { createAudio } from './audio.js';
 import { createRenderer, SCREEN_OVER, SCREEN_PAUSED, SCREEN_PLAY, SCREEN_TITLE } from './render.js';
@@ -81,27 +81,37 @@ function runGame() {
       saveBest(best);
     }
     audio.gameOver();
-    announce(`Game over. Score ${world.state.score}. Best ${best}.`);
+    if (world.state.won) announce(`You survived 10 days! Score ${world.state.score}. Best ${best}.`);
+    else announce(`Game over. Score ${world.state.score}. Best ${best}.`);
   }
 
   function handleEvents(events) {
     if (events & EVENT_GATHER) audio.chop();
     if (events & EVENT_BUILD) audio.build();
+    if (events & EVENT_CRAFT) audio.build();
     if (events & EVENT_EAT) audio.eat();
     if (events & EVENT_HIT) audio.hurt();
     if (events & EVENT_SLAIN) audio.pickup();
     if (events & EVENT_NIGHT) audio.wolf();
     if (events & EVENT_DAY) audio.day();
-    if (events & EVENT_OVER) endGame();
+    if (events & EVENT_WIN) endGame();
+    else if (events & EVENT_OVER) endGame();
   }
 
   function step() {
+    // While the crafting panel is open, 1/2/3 craft instead of building.
+    const craftOpen = world.state.craftOpen;
     const controls = {
       move: input.direction(),
       gather: input.gatherHeld(),
       attack: input.wasPressed('Space'),
       eat: input.wasPressed('KeyF'),
-      build: input.wasPressed('Digit1') ? 'campfire' : input.wasPressed('Digit2') ? 'wall' : null,
+      build: craftOpen ? null
+        : input.wasPressed('Digit1') ? 'campfire' : input.wasPressed('Digit2') ? 'wall' : input.wasPressed('Digit3') ? 'crate' : null,
+      craftToggle: input.wasPressed('KeyC'),
+      craft: craftOpen
+        ? input.wasPressed('Digit1') ? 'torch' : input.wasPressed('Digit2') ? 'axe' : input.wasPressed('Digit3') ? 'cooked' : null
+        : null,
     };
     if (input.wasPressed('KeyM')) {
       const muted = audio.toggleMute();

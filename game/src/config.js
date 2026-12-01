@@ -7,12 +7,25 @@ export const VIEW_H = 720;
 export const WORLD_W = 2600;
 export const WORLD_H = 1900;
 
-// One full day: 100 seconds of daylight, 50 seconds of night.
-export const DAY_LENGTH = 100;
-export const NIGHT_LENGTH = 50;
+// One full day is split into three phases, like a Don't Starve-style
+// clock: a long day, a short orange dusk, then a dangerous night.
+export const DAY_LENGTH = 70;
+export const DUSK_LENGTH = 20;
+export const NIGHT_LENGTH = 60;
+export const CYCLE = DAY_LENGTH + DUSK_LENGTH + NIGHT_LENGTH;
+
+// Survive this many days and the game is won (dawn of day WIN_DAY + 1).
+export const WIN_DAY = 10;
+
+export function phaseOf(time) {
+  const t = ((time % CYCLE) + CYCLE) % CYCLE;
+  if (t < DAY_LENGTH) return { phase: 'day', frac: t / DAY_LENGTH };
+  if (t < DAY_LENGTH + DUSK_LENGTH) return { phase: 'dusk', frac: (t - DAY_LENGTH) / DUSK_LENGTH };
+  return { phase: 'night', frac: (t - DAY_LENGTH - DUSK_LENGTH) / NIGHT_LENGTH };
+}
 
 export const PLAYER = {
-  radius: 16,
+  radius: 22,
   speed: 205,
   maxHealth: 100,
   maxHunger: 100,
@@ -24,6 +37,41 @@ export const PLAYER = {
   attackRange: 64,
   attackCooldown: 0.45,
   gatherRange: 56,
+};
+
+// Sanity (理智值): the mind meter. Darkness and shadow creatures drain
+// it; firelight and daylight restore it. Below the threshold, shadow
+// wisps appear and the screen closes in.
+export const SANITY = {
+  max: 100,
+  lowThreshold: 30,
+  drainDark: 1.6, // per second, at night away from any light
+  drainDusk: 0.3,
+  drainWisp: 4, // per second while a wisp touches the player
+  regenFire: 2.0,
+  regenDay: 0.8,
+  darkDamage: 1.2, // HP per second at night away from light
+};
+
+export const WISP = {
+  radius: 14,
+  speed: 42,
+  maxHealth: 10,
+  touchDamage: 5,
+  maxCount: 2,
+};
+
+export const TORCH = {
+  lightRadius: 170,
+  duration: 60, // seconds of light per torch
+};
+
+// Crafting recipes. Costs are in inventory units; cooked berries also
+// need a campfire nearby. All original Emberfall ideas.
+export const CRAFT = {
+  torch: { wood: 1, stone: 0, berries: 0 },
+  axe: { wood: 1, stone: 1, berries: 0 },
+  cooked: { wood: 0, stone: 0, berries: 1 },
 };
 
 export const GATHER = {
@@ -40,10 +88,11 @@ export const GATHER = {
 export const BUILD = {
   campfire: { wood: 2, stone: 1 },
   wall: { wood: 4, stone: 0 },
+  crate: { wood: 3, stone: 0 },
 };
 
 export const WOLF = {
-  radius: 15,
+  radius: 19,
   speed: 132,
   maxHealth: 40,
   damage: 8,
@@ -55,11 +104,13 @@ export const WOLF = {
   baseCount: 2,
   perNight: 1,
   maxCount: 6,
+  // Every 3rd night a pack hunts: this many extra wolves.
+  packBonus: 2,
 };
 
 export const CAMPFIRE = {
   radius: 18,
-  lightRadius: 170,
+  lightRadius: 240,
   healPerSecond: 2.5,
 };
 

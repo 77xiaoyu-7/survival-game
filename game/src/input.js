@@ -1,6 +1,7 @@
 // Emberfall: keyboard and mouse input. Movement is WASD or arrows; E gathers,
-// Space attacks, F eats, 1 builds a campfire, 2 builds a wall, P pauses,
-// Enter/Space confirms on menus. Clicking the canvas also confirms.
+// Space attacks, F eats, 1 builds a campfire, 2 builds a wall, 3 builds a
+// supply crate, P pauses, Enter/Space confirms on menus. Clicking the canvas
+// also confirms.
 export const ACTION_CONFIRM = 1;
 export const ACTION_PAUSE = 2;
 
